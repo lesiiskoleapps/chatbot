@@ -1,0 +1,8 @@
+# WhatsApp worker image — runs as the "whatsapp" Vercel Daemon (see vercel.json)
+FROM node:24-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY src ./src
+ENV NODE_ENV=production HEALTH_PORT=8080
+CMD ["node", "src/worker.js"]
